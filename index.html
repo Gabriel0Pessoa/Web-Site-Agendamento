@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataImpress — Agendar Reunião</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-layer">
+  <div class="bg-grid"></div>
+  <div class="bg-circle bg-circle-1"></div>
+  <div class="bg-circle bg-circle-2"></div>
+  <div class="bg-circle bg-circle-3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">D</div>
+    <div class="logo-text">Data<span>Impress</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#como">Como funciona</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#agendar">Agendar</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">
+    Agendar Agora
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="agendar">
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div>
+      <div class="hero-badge">
+        <div class="badge-dot">★</div>
+        Consultoria Especializada
+      </div>
+      <h1 class="hero-title">
+        Resultados que<br>
+        <span class="accent">impressionam</span><br>
+        seus dados
+      </h1>
+      <p class="hero-sub">
+        Agende uma reunião com nossos especialistas e descubra como transformar seus dados em decisões estratégicas poderosas.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-hero btn-primary-hero" onclick="document.querySelector('.booking-card').scrollIntoView({behavior:'smooth'})">
+          ▸ Agendar Reunião
+        </button>
+        <button class="btn-hero btn-outline-hero">
+          Conhecer Serviços
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="h-stat-value">500<span>+</span></div>
+          <div class="h-stat-label">Clientes atendidos</div>
+        </div>
+        <div>
+          <div class="h-stat-value">98<span>%</span></div>
+          <div class="h-stat-label">Satisfação</div>
+        </div>
+        <div>
+          <div class="h-stat-value">12<span>+</span></div>
+          <div class="h-stat-label">Anos de mercado</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING CARD -->
+    <div class="booking-card" id="booking-card">
+      <div class="booking-card-title">Agendar Reunião</div>
+      <div class="booking-card-sub">Preencha as etapas abaixo — leva menos de 2 minutos</div>
+
+      <!-- STEPS -->
+      <div class="steps-indicator">
+        <div class="step-dot active" id="sdot-1">1</div>
+        <div class="step-line" id="sline-1"></div>
+        <div class="step-dot pending" id="sdot-2">2</div>
+        <div class="step-line" id="sline-2"></div>
+        <div class="step-dot pending" id="sdot-3">3</div>
+        <div class="step-line" id="sline-3"></div>
+        <div class="step-dot pending" id="sdot-4">4</div>
+      </div>
+      <div class="steps-labels">
+        <span class="step-label">Serviço</span>
+        <span class="step-label">Especialista</span>
+        <span class="step-label">Data & Hora</span>
+        <span class="step-label">Dados</span>
+      </div>
+
+      <!-- STEP 1: SERVICE -->
+      <div class="step-panel active" id="step-1">
+        <div class="service-grid">
+          <div class="service-option" onclick="selectService(this,'Consultoria de BI','60 min')" data-name="Consultoria de BI">
+            <div class="tag-hot">Popular</div>
+            <div class="s-icon">📊</div>
+            <div class="s-name">Consultoria de BI</div>
+            <div class="s-dur">⏱ 60 minutos</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Análise de Dados','90 min')" data-name="Análise de Dados">
+            <div class="s-icon">🔍</div>
+            <div class="s-name">Análise de Dados</div>
+            <div class="s-dur">⏱ 90 minutos</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Treinamento','120 min')" data-name="Treinamento">
+            <div class="s-icon">🎓</div>
+            <div class="s-name">Treinamento</div>
+            <div class="s-dur">⏱ 120 minutos</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Diagnóstico Inicial','30 min')" data-name="Diagnóstico Inicial">
+            <div class="s-icon">⚡</div>
+            <div class="s-name">Diagnóstico Inicial</div>
+            <div class="s-dur">⏱ 30 minutos — Grátis</div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button class="btn-step btn-next" id="btn-next-1" onclick="goStep(2)" disabled>
+            Próximo — Escolher Especialista →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: EXPERT -->
+      <div class="step-panel" id="step-2">
+        <div class="expert-list">
+          <div class="expert-option" onclick="selectExpert(this,'Rafael Moura','Head de BI','#d42b2b')">
+            <div class="expert-avatar" style="background:#d42b2b">R</div>
+            <div>
+              <div class="expert-name">Rafael Moura</div>
+              <div class="expert-role">Head de Business Intelligence</div>
+            </div>
+            <div class="expert-avail" style="color:#2ec97e;font-weight:600">● Disponível</div>
+          </div>
+          <div class="expert-option" onclick="selectExpert(this,'Carla Diniz','Data Scientist','#1a52c9')">
+            <div class="expert-avatar" style="background:#1a52c9">C</div>
+            <div>
+              <div class="expert-name">Carla Diniz</div>
+              <div class="expert-role">Data Scientist Sênior</div>
+            </div>
+            <div class="expert-avail" style="color:#2ec97e;font-weight:600">● Disponível</div>
+          </div>
+          <div class="expert-option" onclick="selectExpert(this,'Bruno Farias','Analytics Lead','#7a3fa8')">
+            <div class="expert-avatar" style="background:#7a3fa8">B</div>
+            <div>
+              <div class="expert-name">Bruno Farias</div>
+              <div class="expert-role">Analytics Lead</div>
+            </div>
+            <div class="expert-avail" style="color:#e8a020;font-weight:600">● 2 vagas</div>
+          </div>
+          <div class="expert-option" onclick="selectExpert(this,'Sem Preferência','Qualquer especialista disponível','#3d4966')">
+            <div class="expert-avatar" style="background:#3d4966">?</div>
+            <div>
+              <div class="expert-name">Sem Preferência</div>
+              <div class="expert-role">Qualquer especialista disponível</div>
+            </div>
+            <div class="expert-avail" style="color:#2ec97e;font-weight:600">● Mais vagas</div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button class="btn-step btn-back" onclick="goStep(1)">← Voltar</button>
+          <button class="btn-step btn-next" id="btn-next-2" onclick="goStep(3)" disabled>
+            Próximo — Escolher Data →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DATE + TIME -->
+      <div class="step-panel" id="step-3">
+        <div class="cal-strip">
+          <div class="cal-strip-header">
+            <div class="cal-month-name" id="cal-month">Abril 2026</div>
+            <div style="display:flex;gap:6px">
+              <button class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
+              <button class="cal-nav-btn" onclick="changeCalMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="days-row">
+            <div class="day-label">D</div><div class="day-label">S</div>
+            <div class="day-label">T</div><div class="day-label">Q</div>
+            <div class="day-label">Q</div><div class="day-label">S</div>
+            <div class="day-label">S</div>
+          </div>
+          <div class="days-row" id="cal-days"></div>
+        </div>
+
+        <div id="time-section" style="display:none">
+          <div class="slots-title">Horários disponíveis</div>
+          <div class="time-slots" id="time-slots"></div>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn-step btn-back" onclick="goStep(2)">← Voltar</button>
+          <button class="btn-step btn-next" id="btn-next-3" onclick="goStep(4)" disabled>
+            Próximo — Seus Dados →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: FORM -->
+      <div class="step-panel" id="step-4">
+        <div class="summary-box">
+          <div class="summary-title">✦ Resumo do Agendamento</div>
+          <div class="summary-row">
+            <div class="summary-icon">◈</div>
+            <div class="summary-key">Serviço</div>
+            <div class="summary-val" id="sum-service">—</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-icon">◎</div>
+            <div class="summary-key">Especialista</div>
+            <div class="summary-val" id="sum-expert">—</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-icon">◷</div>
+            <div class="summary-key">Data & Hora</div>
+            <div class="summary-val" id="sum-datetime">—</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-icon">⏱</div>
+            <div class="summary-key">Duração</div>
+            <div class="summary-val" id="sum-dur">—</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Nome completo *</label>
+            <input type="text" id="f-name" placeholder="João da Silva">
+          </div>
+          <div class="field">
+            <label>Empresa *</label>
+            <input type="text" id="f-company" placeholder="Empresa Ltda.">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>E-mail *</label>
+            <input type="email" id="f-email" placeholder="joao@empresa.com">
+          </div>
+          <div class="field">
+            <label>WhatsApp</label>
+            <input type="tel" id="f-phone" placeholder="(81) 99999-0000">
+          </div>
+        </div>
+        <div class="field">
+          <label>O que você quer resolver? (opcional)</label>
+          <textarea id="f-notes" placeholder="Descreva brevemente seu desafio ou objetivo com os dados..."></textarea>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn-step btn-back" onclick="goStep(3)">← Voltar</button>
+          <button class="btn-step btn-next" onclick="confirmBooking()">
+            ✓ Confirmar Agendamento
+          </button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="step-panel" id="step-success">
+        <div class="success-panel">
+          <div class="success-icon">✓</div>
+          <div class="success-title">Agendamento Confirmado!</div>
+          <p class="success-sub">
+            Seu código de confirmação foi enviado por e-mail. Nossa equipe entrará em contato em até 1 hora útil.
+          </p>
+          <div class="code-badge" id="success-code">DI-0000</div>
+          <div id="success-summary" style="margin-bottom:20px;text-align:left"></div>
+          <button class="btn-step btn-next" style="width:100%;justify-content:center;margin-top:4px" onclick="resetBooking()">
+            ✦ Novo Agendamento
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="reveal">
+    <div class="section-badge">O que oferecemos</div>
+    <h2 class="section-title">Serviços que<br>transformam negócios</h2>
+    <p class="section-sub">Da análise de dados ao treinamento de equipes, a DataImpress entrega soluções completas em Business Intelligence.</p>
+  </div>
+
+  <div class="services-cards reveal">
+    <div class="svc-card">
+      <span class="svc-icon">📊</span>
+      <div class="svc-name">Consultoria de BI</div>
+      <p class="svc-desc">Diagnóstico completo do seu ecossistema de dados e roadmap estratégico personalizado para máxima eficiência.</p>
+      <span class="svc-duration">⏱ 60 minutos</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🔍</span>
+      <div class="svc-name">Análise de Dados</div>
+      <p class="svc-desc">Mergulhe fundo nos seus dados com nossas metodologias exclusivas e descubra insights acionáveis.</p>
+      <span class="svc-duration">⏱ 90 minutos</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🎓</span>
+      <div class="svc-name">Treinamento</div>
+      <p class="svc-desc">Capacite sua equipe com as ferramentas e habilidades necessárias para tomar decisões orientadas por dados.</p>
+      <span class="svc-duration">⏱ 120 minutos</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">⚡</span>
+      <div class="svc-name">Diagnóstico Inicial</div>
+      <p class="svc-desc">Uma sessão gratuita de 30 minutos para entender seus desafios e apresentar as melhores soluções disponíveis.</p>
+      <span class="svc-duration">⏱ 30 min — Grátis</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🏗️</span>
+      <div class="svc-name">Implementação</div>
+      <p class="svc-desc">Implantação completa de soluções de dados com suporte dedicado e garantia de resultado.</p>
+      <span class="svc-duration">⏱ Sob demanda</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">📈</span>
+      <div class="svc-name">Dashboard Executivo</div>
+      <p class="svc-desc">Criação de painéis gerenciais em tempo real integrados às suas fontes de dados existentes.</p>
+      <span class="svc-duration">⏱ 60 minutos</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="como">
+  <div class="how-inner">
+    <div style="text-align:center;max-width:540px;margin:0 auto" class="reveal">
+      <div class="section-badge">Como funciona</div>
+      <h2 class="section-title">4 passos simples</h2>
+      <p class="section-sub" style="margin:0 auto">Do agendamento ao insight, tudo pensado para a melhor experiência possível.</p>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-title">Escolha o serviço</div>
+        <p class="how-desc">Selecione o tipo de consultoria que melhor se encaixa no seu momento atual.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-title">Selecione um especialista</div>
+        <p class="how-desc">Escolha o profissional ideal para o seu desafio ou deixe que façamos a indicação.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-title">Confirme a data</div>
+        <p class="how-desc">Veja os horários disponíveis em tempo real e escolha o que melhor se adapta à sua agenda.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">4</div>
+        <div class="how-title">Receba a confirmação</div>
+        <p class="how-desc">Um código de confirmação é enviado por e-mail e WhatsApp imediatamente após o agendamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="reveal" style="text-align:center;max-width:540px;margin:0 auto 0">
+    <div class="section-badge">Depoimentos</div>
+    <h2 class="section-title">O que nossos clientes dizem</h2>
+  </div>
+  <div class="t-grid reveal">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"A DataImpress transformou completamente como enxergamos nossos dados. Em 3 meses aumentamos nossa receita em 28% com as mudanças sugeridas."</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:#d42b2b">F</div>
+        <div>
+          <div class="t-name">Felipe Andrade</div>
+          <div class="t-company">CEO — LogTech Solutions</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"O processo de agendamento é incrível — rápido e prático. A reunião foi extremamente objetiva e os resultados vieram muito antes do esperado."</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:#1a52c9">M</div>
+        <div>
+          <div class="t-name">Mariana Costa</div>
+          <div class="t-company">Diretora de Operações — FinBras</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Excelente equipe. O treinamento para nosso time foi cirúrgico — cada pessoa saiu da sala com clareza total sobre como usar os dados no dia a dia."</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:#2a7a4e">R</div>
+        <div>
+          <div class="t-name">Roberto Nunes</div>
+          <div class="t-company">CTO — AgroData</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Data<span>Impress</span></div>
+      <p class="footer-desc">Transformando dados em vantagem competitiva desde 2012. Especialistas em Business Intelligence e Analytics.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Serviços</div>
+      <ul class="footer-links">
+        <li><a href="#">Consultoria de BI</a></li>
+        <li><a href="#">Análise de Dados</a></li>
+        <li><a href="#">Treinamento</a></li>
+        <li><a href="#">Diagnóstico Inicial</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Empresa</div>
+      <ul class="footer-links">
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Equipe</a></li>
+        <li><a href="#">Cases</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contato</div>
+      <ul class="footer-links">
+        <li><a href="#">contato@dataimpress.com.br</a></li>
+        <li><a href="#">(81) 3000-0000</a></li>
+        <li><a href="#">Recife, PE — Brasil</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DataImpress. Todos os direitos reservados.</span>
+    <span>Política de Privacidade · Termos de Uso</span>
+  </div>
+</footer>
+
+
+
+</body>
+</html>
+
